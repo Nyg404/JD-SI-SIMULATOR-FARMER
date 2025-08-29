@@ -1,6 +1,7 @@
 package io.github.nyg404.commands;
 
 import org.telegram.telegrambots.meta.api.objects.Update;
+import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
 import java.util.List;
 
@@ -31,5 +32,5 @@ public interface ICommands {
      * Логика выполнение команды.
      * @param update
      */
-    void execute(Update update);
+    void execute(Update update) throws TelegramApiException;
 }
