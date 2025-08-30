@@ -47,14 +47,7 @@
   </component>
   <component name="DBNavigator.Project.DatabaseFileManager">
     <open-files>
-      <object connection-id="a06a86b1-aa4d-417d-8285-538ee75ba221" object-ref="schemas/public/tables/farm_members" />
       <object connection-id="df288bc6-3ec3-4056-888e-b42f471fba67" object-ref="consoles/Connection" />
-      <object connection-id="a06a86b1-aa4d-417d-8285-538ee75ba221" object-ref="schemas/public/tables/farms" />
-      <object connection-id="a06a86b1-aa4d-417d-8285-538ee75ba221" object-ref="schemas/public/tables/ownerfarms" />
-      <object connection-id="a06a86b1-aa4d-417d-8285-538ee75ba221" object-ref="schemas/public/tables/users" />
-      <object connection-id="fac177dc-a94a-4926-a8d3-e6683e4142dd" object-ref="schemas/public/tables/farms" />
-      <object connection-id="fac177dc-a94a-4926-a8d3-e6683e4142dd" object-ref="schemas/public/tables/users" />
-      <object connection-id="fac177dc-a94a-4926-a8d3-e6683e4142dd" object-ref="schemas/public/tables/ownerfarms" />
       <object connection-id="df288bc6-3ec3-4056-888e-b42f471fba67" object-ref="schemas/public/tables/users" />
     </open-files>
   </component>

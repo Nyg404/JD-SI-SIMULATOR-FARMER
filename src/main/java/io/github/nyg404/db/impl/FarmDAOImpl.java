@@ -26,12 +26,12 @@ public class FarmDAOImpl implements FarmDAO {
         try (Connection conn = dataConnection.getDataSource().getConnection();
              PreparedStatement psFarm = conn.prepareStatement(query);
              PreparedStatement psOwner = conn.prepareStatement(ownerQuery)) {
-            // Получаем данные фермы
+
             psFarm.setObject(1, id);
             var rsFarm = psFarm.executeQuery();
             if (rsFarm.next()) {
                 String modulesJson = rsFarm.getString("modules");
-                // Получаем владельца и chatId
+
                 psOwner.setObject(1, id);
                 var rsOwner = psOwner.executeQuery();
                 String chatId = "";

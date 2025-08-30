@@ -29,9 +29,9 @@ public class UserService {
     public void test(long id) {
         log.debug("Регистрация аккаунта для пользователя: {}", id);
         userDAO.registerAccount(id);
-        UserEntity user = userDAO.getUserById(id); // Загружаем актуального пользователя из БД
+        UserEntity user = userDAO.getUserById(id);
         if (user != null) {
-            cache.put(id, user); // Обновляем кэш
+            cache.put(id, user);
             log.debug("Пользователь {} зарегистрирован и добавлен в кэш", id);
         } else {
             log.error("Пользователь с ID {} не найден после регистрации", id);
@@ -47,7 +47,7 @@ public class UserService {
 
     public void addLevel(long id) {
         log.debug("Добавление уровня пользователю: {}", id);
-        UserEntity user = userDAO.getUserById(id); // Загружаем из БД для актуальности
+        UserEntity user = userDAO.getUserById(id);
         if (user == null) {
             log.warn("Пользователь с ID {} не найден", id);
             return;
@@ -56,13 +56,13 @@ public class UserService {
         user.setLevel(user.getLevel() + 1);
         user.setRequiredXp(calculateRequiredXp(user.getLevel()));
         userDAO.updateUser(user);
-        cache.put(id, userDAO.getUserById(id)); // Обновляем кэш из БД
+        cache.put(id, userDAO.getUserById(id));
         log.debug("Уровень пользователя {} увеличен до {}", id, user.getLevel());
     }
 
     public void decreaseLevel(long id, int levels) {
         log.debug("Уменьшение уровня пользователя {} на {}", id, levels);
-        UserEntity user = userDAO.getUserById(id); // Загружаем из БД
+        UserEntity user = userDAO.getUserById(id);
         if (user == null) {
             log.warn("Пользователь с ID {} не найден", id);
             return;
@@ -77,13 +77,13 @@ public class UserService {
         }
 
         userDAO.updateUser(user);
-        cache.put(id, userDAO.getUserById(id)); // Обновляем кэш из БД
+        cache.put(id, userDAO.getUserById(id));
         log.debug("Уровень пользователя {} уменьшен до {}", id, newLevel);
     }
 
     public void addXp(long id, int xp) {
         log.debug("Добавление {} XP пользователю {}", xp, id);
-        UserEntity user = userDAO.getUserById(id); // Загружаем из БД
+        UserEntity user = userDAO.getUserById(id);
         if (user == null) {
             log.warn("Пользователь с ID {} не найден", id);
             return;
@@ -98,7 +98,7 @@ public class UserService {
         }
 
         userDAO.updateUser(user);
-        cache.put(id, userDAO.getUserById(id)); // Обновляем кэш из БД
+        cache.put(id, userDAO.getUserById(id));
         log.debug("XP пользователя {} обновлено, текущий уровень: {}", id, user.getLevel());
     }
 

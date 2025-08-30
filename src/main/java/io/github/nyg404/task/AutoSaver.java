@@ -31,7 +31,7 @@ public class AutoSaver {
             } catch (Exception e) {
                 log.error("Не удалось выполнить автосохранение после всех попыток", e);
             }
-        }, 1, 60, TimeUnit.SECONDS); // Увеличен интервал до 60 секунд
+        }, 1, 60, TimeUnit.SECONDS);
     }
 
     public void stopAutoSave() {
@@ -48,7 +48,7 @@ public class AutoSaver {
             }
         } catch (InterruptedException e) {
             log.error("Ошибка при остановке автосохранения", e);
-            Thread.currentThread().interrupt(); // Восстановить флаг прерывания
+            Thread.currentThread().interrupt();
         }
     }
 
@@ -65,7 +65,7 @@ public class AutoSaver {
                 }
                 attempt++;
                 try {
-                    Thread.sleep(1000); // Задержка перед повторной попыткой
+                    Thread.sleep(1000);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                     throw new RuntimeException("Прервано во время ожидания повторной попытки", ie);

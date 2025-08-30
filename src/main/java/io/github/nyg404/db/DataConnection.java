@@ -12,7 +12,7 @@ public class DataConnection {
     private static final Dotenv dotenv = Dotenv.load();
     private static final String DB_USER = dotenv.get("DATA_USER");
     private static final String DB_PASSWORD = dotenv.get("DATA_PASSWORD");
-    private static final String DB_URL = dotenv.get("DATA_URL"); // пример: jdbc:postgresql://localhost:5432/mydb
+    private static final String DB_URL = dotenv.get("DATA_URL");
 
     private HikariDataSource dataSource;
 

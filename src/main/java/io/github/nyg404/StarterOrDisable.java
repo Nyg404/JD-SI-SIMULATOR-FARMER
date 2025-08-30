@@ -42,7 +42,7 @@ public class StarterOrDisable {
     public void stop() {
         log.info("Остановка приложения");
         try {
-            // Сначала сохраняем данные
+            // Cохраняем данные
             farmService.flushCacheToDb();
             userService.flushCacheToDb();
             log.info("Кэш сохранён в базу данных");

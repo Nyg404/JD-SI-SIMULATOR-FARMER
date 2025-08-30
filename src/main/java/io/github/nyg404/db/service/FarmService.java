@@ -52,9 +52,9 @@ public class FarmService {
     public void addMember(UUID farmId, UserEntity user) {
         log.debug("Добавление пользователя {} в ферму {}", user.getId(), farmId);
         farmDAO.addMember(farmId, user, "member");
-        FarmEntity farm = farmDAO.getFarmById(farmId); // Загружаем актуальную ферму из БД
+        FarmEntity farm = farmDAO.getFarmById(farmId);
         if (farm != null) {
-            cache.put(farmId, farm); // Обновляем кэш
+            cache.put(farmId, farm);
             log.debug("Пользователь добавлен, кэш обновлён: {}", farmId);
         } else {
             log.error("Ферма с ID {} не найдена после добавления пользователя", farmId);
@@ -64,9 +64,9 @@ public class FarmService {
     public void removeMember(UUID farmId, long userId) {
         log.debug("Удаление пользователя {} из фермы {}", userId, farmId);
         farmDAO.removeMember(farmId, userId);
-        FarmEntity farm = farmDAO.getFarmById(farmId); // Загружаем актуальную ферму из БД
+        FarmEntity farm = farmDAO.getFarmById(farmId);
         if (farm != null) {
-            cache.put(farmId, farm); // Обновляем кэш
+            cache.put(farmId, farm);
             log.debug("Пользователь удалён, кэш обновлён: {}", farmId);
         } else {
             log.error("Ферма с ID {} не найдена после удаления пользователя", farmId);
@@ -77,7 +77,7 @@ public class FarmService {
         log.debug("Добавляем {} {} на ферму {}", count, type, farm.getId());
         farm.getModules().getAnimals().add(type, count);
         farmDAO.saveFarm(farm, farm.getOwner().getId());
-        cache.put(farm.getId(), farmDAO.getFarmById(farm.getId())); // Обновляем кэш из БД
+        cache.put(farm.getId(), farmDAO.getFarmById(farm.getId()));
         log.debug("Ферма после добавления: {}", farm.getModules().getAnimals().getCount(type));
     }
 
@@ -85,7 +85,7 @@ public class FarmService {
         log.debug("Устанавливаем {} {} на ферму {}", count, type, farm.getId());
         farm.getModules().getAnimals().set(type, count);
         farmDAO.saveFarm(farm, farm.getOwner().getId());
-        cache.put(farm.getId(), farmDAO.getFarmById(farm.getId())); // Обновляем кэш из БД
+        cache.put(farm.getId(), farmDAO.getFarmById(farm.getId()));
         log.debug("Ферма после установки: {}", farm.getModules().getAnimals().getCount(type));
     }
 
@@ -93,7 +93,7 @@ public class FarmService {
         log.debug("Удаляем {} {} с фермы {}", count, type, farm.getId());
         farm.getModules().getAnimals().remove(type, count);
         farmDAO.saveFarm(farm, farm.getOwner().getId());
-        cache.put(farm.getId(), farmDAO.getFarmById(farm.getId())); // Обновляем кэш из БД
+        cache.put(farm.getId(), farmDAO.getFarmById(farm.getId()));
         log.debug("Ферма после удаления: {}", farm.getModules().getAnimals().getCount(type));
     }
 

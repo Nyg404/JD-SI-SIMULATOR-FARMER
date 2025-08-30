@@ -58,13 +58,13 @@ public class FarmCommand implements ICommands {
             return;
         }
 
-        // Если команда /farm без аргументов
+
         if (text.equals("/farm")) {
             sendFarmInfo(chatId, farm);
             return;
         }
 
-        String[] parts = text.split("\\s+"); // /farm add BEE 10
+        String[] parts = text.split("\\s+");
         if (parts.length != 4) {
             sendMessage(chatId, """
                 ❗ Неверный формат команды. Используйте:
